@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EC">
+<title>测一测，你是哪种打工人？</title>
+<style>
+  :root{
+    --ink:#3B3231;
+    --ink-2:#7A6E6B;
+    --cream:#FFF6EC;
+    --accent:#FF8A6B;
+    --line:#F0E4DA;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #FFE6D8 0%, rgba(255,230,216,0) 60%),
+      radial-gradient(900px 500px at 95% 8%, #E8E9F7 0%, rgba(232,233,247,0) 55%),
+      radial-gradient(800px 600px at 50% 108%, #E7F3EA 0%, rgba(231,243,234,0) 60%),
+      var(--cream);
+    min-height:100vh;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 56px}
+  .card{
+    background:#fff;border-radius:28px;padding:26px 22px;
+    box-shadow:0 18px 40px -22px rgba(120,80,60,.35), 0 2px 6px rgba(120,80,60,.05);
+    border:1px solid rgba(255,255,255,.9);
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;letter-spacing:2px;color:#E06A4C;
+    background:#FFF0E9;border-radius:999px;padding:5px 12px;font-weight:600;
+  }
+  h1{font-size:28px;line-height:1.4;margin:16px 0 10px;letter-spacing:.5px;font-weight:800}
+  h1 .hl{position:relative;display:inline-block}
+  h1 .hl::after{
+    content:"";position:absolute;left:-4px;right:-4px;bottom:3px;height:11px;
+    background:#FFE1A8;border-radius:6px;z-index:-1;
+  }
+  .sub{font-size:15px;color:var(--ink-2);margin:0 0 18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  .chip{
+    font-size:12.5px;color:#8A6B5C;background:#FFF7F1;border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;
+  }
+  .intro-note{font-size:13.5px;color:var(--ink-2);background:#FBF7F3;border-radius:16px;padding:14px 16px;margin-bottom:22px}
+  .intro-note b{color:#6E5B52}
+  .btn{
+    display:block;width:100%;border:0;cursor:pointer;font-family:inherit;
+    font-size:16.5px;font-weight:700;letter-spacing:.5px;color:#fff;
+    background:linear-gradient(135deg,#FF9A6E,#FF6F5E);
+    padding:16px 18px;border-radius:18px;
+    box-shadow:0 14px 24px -14px rgba(255,110,90,.85);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn.ghost{color:#8A6B5C;background:#fff;border:1.5px solid var(--line);box-shadow:none;font-weight:600}
+  .btn-row{display:flex;gap:10px;margin-top:12px}
+  .btn-row .btn{margin:0}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .counter{font-size:13px;color:var(--ink-2);font-weight:600;letter-spacing:.5px}
+  .counter b{color:#E06A4C;font-size:17px}
+  .track{height:7px;background:#F4EAE2;border-radius:999px;overflow:hidden;margin-bottom:22px}
+  .track .fill{
+    height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#FFC48A,#FF7A59);
+    transition:width .35s cubic-bezier(.22,.9,.28,1);
+  }
+  .qnum{font-size:11.5px;letter-spacing:2px;color:#C3AFA2;font-weight:700;margin-bottom:8px}
+  .qtext{font-size:19px;line-height:1.55;font-weight:800;margin:0 0 20px;letter-spacing:.3px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+    font-family:inherit;font-size:15px;line-height:1.6;color:#4A3E3B;
+    background:#FFFCF9;border:1.6px solid #F1E6DC;border-radius:16px;
+    padding:13px 14px;cursor:pointer;transition:all .16s ease;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt .idx{
+    flex:0 0 22px;height:22px;border-radius:50%;background:#F4EAE2;color:#A08D80;
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    margin-top:2px;transition:all .16s ease;
+  }
+  .opt.sel{border-color:var(--accent);background:#FFF3EC;box-shadow:0 8px 18px -14px rgba(255,122,89,.9)}
+  .opt.sel .idx{background:var(--accent);color:#fff}
+  .opt .txt{flex:1}
+  .back{margin-top:16px;background:none;border:0;padding:6px 2px;color:#B3A296;font-family:inherit;font-size:13.5px;cursor:pointer}
+
+  .res-head{text-align:center;padding:4px 0 2px}
+  .badge{
+    width:86px;height:86px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;font-size:40px;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);
+  }
+  .res-tag{font-size:11.5px;letter-spacing:3px;color:#B7A396;font-weight:700;margin-bottom:6px}
+  .res-name{font-size:25px;font-weight:800;margin:0 0 6px;letter-spacing:.5px;line-height:1.35}
+  .res-line{font-size:14px;color:var(--ink-2);margin:0}
+  .blocks{margin-top:20px;display:flex;flex-direction:column;gap:11px}
+  .blk{border-radius:18px;padding:15px 16px;background:#FBF7F3}
+  .blk h3{margin:0 0 6px;font-size:11.5px;letter-spacing:2px;color:#B08E7C;font-weight:700}
+  .blk p{margin:0;font-size:14.5px;line-height:1.8;color:#4A3E3B}
+  .blk.mind{background:#F3F4FA}
+  .blk.mind h3{color:#7B7F9E}
+  .blk.twist{background:#FFF1EA}
+  .blk.twist h3{color:#D2764F}
+  .blk.quote-blk p{font-size:15px;color:#5B4A44}
+
+  .bars{margin-top:20px}
+  .bars h3{margin:0 0 10px;font-size:11.5px;letter-spacing:2px;color:#B08E7C;font-weight:700}
+  .bar-row{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:12.5px;color:#6E615C}
+  .bar-row .nm{flex:0 0 96px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row .tr{flex:1;height:8px;background:#F2ECE7;border-radius:999px;overflow:hidden}
+  .bar-row .fl{height:100%;border-radius:999px;transition:width .5s ease;display:block}
+  .bar-row .vv{flex:0 0 30px;text-align:left;color:#A79689;font-variant-numeric:tabular-nums}
+
+  .note{margin-top:16px;font-size:13.5px;color:#8A7A72;background:#F7F5F2;border-radius:14px;padding:12px 14px;line-height:1.75}
+  .note b{color:#6D5A5A}
+  .foot{text-align:center;font-size:13px;color:#A8968C;letter-spacing:1px;margin:24px 0 0}
+  .foot small{display:block;margin-top:6px;color:#C0B0A6;font-size:11.5px;letter-spacing:.5px}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:rgba(59,50,49,.92);color:#fff;font-size:13.5px;padding:10px 18px;
+    border-radius:999px;opacity:0;transition:all .25s ease;pointer-events:none;z-index:9;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .fade{animation:fade .26s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* 打工鸭插画装饰 */
+  .hero{
+    margin:-8px -4px 18px;border-radius:22px;overflow:hidden;
+    background:#FBF3EA;box-shadow:0 12px 26px -18px rgba(120,80,60,.55);
+  }
+  .hero img{display:block;width:100%;height:auto}
+  .duck-strip{margin:22px 0 4px;text-align:center}
+  .duck-strip img{
+    display:block;width:100%;height:104px;object-fit:cover;object-position:center 62%;
+    border-radius:18px;opacity:.96;
+  }
+  .duck-strip .cap{font-size:11.5px;color:#C0B0A6;letter-spacing:1.5px;margin-top:8px}
+
+  @media (max-width:360px){
+    h1{font-size:24px}
+    .qtext{font-size:17.5px}
+    .bar-row .nm{flex-basis:80px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ========== 5 种打工人状态（按投入度从高到低） ========== */
+var TYPES = {
+  hard: {
+    key:"hard", emoji:"💪", name:"咬牙硬撑型", tag:"还在认真",
+    color:"#FF7A59",
+    line:"活来了先接，做不完就加会儿班",
+    desc:"你还在这件事上认真。下班前会想一下明天，事情没弄完心里会搁着。不是多热爱，就是不想让人觉得自己不行。",
+    mind:"「也不是我喜欢加班，是我不想被说做不好。」",
+    twist:"你看起来最能扛，其实你比谁都需要有人说一句「够了，可以了」——你很少给自己这个许可。",
+    quote:"「弄完这个就走。」（然后还有下一个）",
+    skill:"真到关键时刻，能把事情扛住的那个人，通常是你。",
+    advice:"你不需要一直证明自己配得上这份工作。"
+  },
+  bound: {
+    key:"bound", emoji:"🛡️", name:"边界感选手", tag:"上班就是上班",
+    color:"#6BBF8A",
+    line:"该我的一定做好，多的别找我",
+    desc:"你分得清哪些是自己的活。做的时候不糊弄，做完就到点走，也不解释。上班是换钱，不是换命。",
+    mind:"「我不是不上心，我是把心力留给下班以后。」",
+    twist:"别人以为你冷淡，其实你是这群人里最不容易垮的那个——你早就知道，光靠热情撑不住一年。",
+    quote:"「这个不在我这儿。」／「明天再说吧，到点了。」",
+    skill:"你会保护自己的时间，所以你的状态一直在线。",
+    advice:"会划边界的人，才走得远。"
+  },
+  escape: {
+    key:"escape", emoji:"📄", name:"简历常新型", tag:"人还在，心在跳槽",
+    color:"#7C8CE0",
+    line:"每天想辞职，第二天照常上班",
+    desc:"你人还在工位，心已经在下一份工作。刷岗位、改简历、算通勤，然后继续把手上的活干完。",
+    mind:"「不是我想跑，是我看不到下一步在哪。」",
+    twist:"天天说想走的人，往往是活干得最不打折的那个——你只是不想再骗自己「会变好的」。",
+    quote:"「等我找到下家。」／「先干着吧。」",
+    skill:"你对机会敏感，也清楚自己值多少，这是很难得的能力。",
+    advice:"想走不是不忠，是你在替自己打算。"
+  },
+  ghost: {
+    key:"ghost", emoji:"🪑", name:"灵魂请假型", tag:"人在，魂不在",
+    color:"#F2A33C",
+    line:"准时到，准时坐，准时走",
+    desc:"你人一直在，但也没完全在。活能拖就拖、能混就混，不过你从不出错，也从不惹事。给这点钱，出这点力，你觉得挺公平。",
+    mind:"「我不是懒，我只是不再额外燃烧了。」",
+    twist:"看起来最「不在状态」的你，其实把生活过得最完整——你有下班后的爱好、有想做的事，工作只占其中一格。",
+    quote:"「差不多就行。」／「能做，但没必要。」",
+    skill:"你分得清什么值得用力，所以你没被这份工作吃掉。",
+    advice:"你的人生不止这一张工位。"
+  },
+  numb: {
+    key:"numb", emoji:"🌫️", name:"情绪归零型", tag:"已经麻了",
+    color:"#9AA5B1",
+    line:"不激动，不抱怨，也不期待",
+    desc:"安排什么做什么，做完就坐着。上班、下班、上班、下班，日子像复制粘贴。你不是没想法，是懒得动了。",
+    mind:"「说不上难过，就是没什么感觉。」",
+    twist:"你看着最没劲，其实是这群人里最稳的——不抱期待就很少失望，也很少被谁的情绪卷走。",
+    quote:"「都行。」／「随便吧。」",
+    skill:"极端稳定，天塌下来你也是那个先把水喝完的人。",
+    advice:"麻木不是你的错，是撑太久了。歇一歇，感觉会回来的。"
+  }
+};
+
+/* ========== 16 道题：选项从「还在用力」到「已经麻了」排列 ========== */
+var QS = [
+  {q:"早上闹钟响的时候，你脑子里第一句是：", o:[
+    ["hard","今天有三件事必须弄完，得早点到"],
+    ["bound","起来吧，迟到扣钱不值当"],
+    ["numb","又要去了。没什么感觉，穿衣服就走"],
+    ["ghost","人已经站在洗脸池前了，意识还在床上"]
+  ]},
+  {q:"通勤路上，你一般在：", o:[
+    ["hard","戴着耳机，顺便把今天的活在脑子里排一遍"],
+    ["ghost","一上车就睡，到站自动醒，中间全空白"],
+    ["escape","刷着刷着就点开了招聘软件，看两眼"],
+    ["numb","戴着耳机发呆，歌放完了都没发现"]
+  ]},
+  {q:"打开电脑，未读消息 47 条，你：", o:[
+    ["hard","先挑急的回，剩下的列个顺序，一件件来"],
+    ["bound","按时间从早到晚清，清完就算完"],
+    ["escape","先搜一下自己的名字，看看有没有人在说我"],
+    ["ghost","打开又关掉，先去接杯水再说"]
+  ]},
+  {q:"下午五点四十，领导说「这个今天得弄一下」：", o:[
+    ["hard","「好」，然后真的当天弄完了"],
+    ["bound","先问清楚要什么、什么时候要，再决定怎么做"],
+    ["escape","嘴上答应，心里默念一句，顺手打开了招聘网站"],
+    ["numb","「行」，然后坐在那儿，一时不知道从哪儿下手"]
+  ]},
+  {q:"群里一条「收到请回复」：", o:[
+    ["hard","第一时间回「收到」"],
+    ["bound","看到了就回，别耽误别人的事"],
+    ["ghost","拖到最后一个回，回完就没我事了"],
+    ["numb","已读，忘了回，反正也没人真在意"]
+  ]},
+  {q:"一场开了四十分钟、什么结论都没有的会：", o:[
+    ["hard","认真听，还记下两条可能有用的"],
+    ["bound","该记的记，剩下的时间悄悄处理自己的活"],
+    ["escape","一边听一边算：这四十分钟够我改完几版方案"],
+    ["ghost","全程静音，人在这儿，思想早就下班了"]
+  ]},
+  {q:"午饭时间：", o:[
+    ["bound","自己点一份，吃完趴十分钟，时间刚好"],
+    ["ghost","不想动，随便塞两口，主要是想离开工位一会儿"],
+    ["escape","一个人吃，边吃边刷招聘，越刷越饱"],
+    ["numb","不饿，也不太想吃，坐着刷会儿手机就到点了"]
+  ]},
+  {q:"下午三点，眼睛开始对不上焦：", o:[
+    ["hard","灌杯咖啡，还有两件事没弄完"],
+    ["bound","站起来走两圈，回来接着做"],
+    ["ghost","先趴一会儿，然后趴了四十分钟"],
+    ["numb","就这样吧，慢一点也能做完"]
+  ]},
+  {q:"手机剩 20%，充电宝也没带：", o:[
+    ["hard","赶紧关掉不重要的，留着电回工作消息"],
+    ["bound","20% 够撑到下班，不折腾"],
+    ["escape","没电就没电，找我我也不一定想回"],
+    ["numb","懒得管，用到自动关机为止"]
+  ]},
+  {q:"下班前五分钟：", o:[
+    ["hard","手里的事收个尾，顺便把明天的开头想好"],
+    ["bound","该做的做完，做不完就明天，到点走"],
+    ["escape","活没弄完也不弄了，明天再说，先收拾包"],
+    ["ghost","有没有活都一样，坐着，等有人先站起来"]
+  ]},
+  {q:"晚上八点，办公室还亮着一半的灯，你还在，因为：", o:[
+    ["hard","活没弄完，我想今天弄掉，不想拖到明天"],
+    ["bound","活没弄完，那就弄完再走，但也只弄完就走"],
+    ["escape","活早弄完了，但没人走，我也不好先走"],
+    ["numb","不知道，就是坐着，反正回去也没什么事"]
+  ]},
+  {q:"周六下午，工作群弹出一条消息：", o:[
+    ["hard","看一眼，能处理就顺手处理了"],
+    ["bound","看一眼，不是急事就周一再说"],
+    ["escape","看到的那一秒就想辞职，然后回了个「收到」"],
+    ["ghost","划过去，当没看见，反正周一也能弄"]
+  ]},
+  {q:"绩效面谈那天：", o:[
+    ["hard","提前把自己做了什么理清楚，想争一句"],
+    ["bound","该说的说清楚，结果怎么样就怎么样"],
+    ["escape","大概猜到结果了，回去就把简历改了一版"],
+    ["numb","去了，听了，点头，出来，没什么感觉"]
+  ]},
+  {q:"隔壁同事提离职了：", o:[
+    ["hard","心里一紧，开始想自己在这儿还有没有路"],
+    ["escape","第一反应是：他那边还招人吗"],
+    ["ghost","有点羡慕，他至少走了，我还坐在这儿"],
+    ["numb","「哦」，然后继续手上的事，人来人往很正常"]
+  ]},
+  {q:"手机上那个招聘软件：", o:[
+    ["bound","装了，偶尔点开看看行情，但不投"],
+    ["escape","每天刷，收藏了二十个岗位，一个也没投"],
+    ["ghost","刷到半夜，越看越困，第二天照常上班"],
+    ["numb","卸载了，看也那样，不看也那样"]
+  ]},
+  {q:"发工资那天：", o:[
+    ["hard","算算这个月能存多少，心里有个数"],
+    ["escape","看着那个数字，想了想这个月的加班，有点不是滋味"],
+    ["numb","看了眼，关掉，不够花，也不想算"],
+    ["ghost","到账那刻挺开心，第二天就没了，工资像路过"]
+  ]}
+];
+
+/* ========== 状态与渲染 ========== */
+var state = { view:"intro", idx:0, answers:[] };
+var app = document.getElementById("app");
+var ORDER = ["hard","bound","escape","ghost","numb"];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function render(){
+  if(state.view === "intro") return renderIntro();
+  if(state.view === "quiz") return renderQuiz();
+  return renderResult();
+}
+
+/* ---- 封面 ---- */
+function renderIntro(){
+  app.innerHTML =
+    '<div class="card fade">' +
+      '<div class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VVs7b7YDroJKhjxjJkwcaEL9nEd" alt="五只打工鸭，五种状态"></div>' +
+      '<span class="kicker">打工人状态测试 · 16 题</span>' +
+      '<p class="sub" style="margin-top:12px">16 道题，不问你优不优秀，只问你今天真实是什么样。</p>' +
+      '<div class="chips">' +
+        '<span class="chip">约 1 分钟</span>' +
+        '<span class="chip">16 道单选</span>' +
+        '<span class="chip">5 种状态</span>' +
+        '<span class="chip">不评判</span>' +
+      '</div>' +
+      '<div class="intro-note">' +
+        '选项没有标准答案。会累、会烦、会想辞职、会默认加班，这些都算正常答案，选最像你的那个就行。' +
+      '</div>' +
+      '<button class="btn" onclick="startQuiz()">开始 →</button>' +
+      '<p class="foot">仅供娱乐，不定义你。</p>' +
+    '</div>';
+}
+
+function startQuiz(){
+  state = { view:"quiz", idx:0, answers:[] };
+  render();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ---- 答题 ---- */
+function renderQuiz(){
+  var i = state.idx, item = QS[i];
+  var picked = state.answers[i];
+  var pct = Math.round((i / QS.length) * 100);
+
+  var opts = item.o.map(function(o, k){
+    var sel = (picked === k) ? " sel" : "";
+    return '<button class="opt' + sel + '" onclick="pick(' + k + ')">' +
+             '<span class="idx">' + (k+1) + '</span>' +
+             '<span class="txt">' + esc(o[1]) + '</span>' +
+           '</button>';
+  }).join("");
+
+  app.innerHTML =
+    '<div class="card fade">' +
+      '<div class="topbar">' +
+        '<span class="counter"><b>' + (i+1) + '</b> / ' + QS.length + '</span>' +
+        '<span class="counter">还剩 ' + (QS.length - i - 1) + ' 题</span>' +
+      '</div>' +
+      '<div class="track"><div class="fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="qnum">QUESTION ' + (i+1) + '</div>' +
+      '<p class="qtext">' + esc(item.q) + '</p>' +
+      '<div class="opts">' + opts + '</div>' +
+      (i > 0 ? '<button class="back" onclick="prevQ()">← 上一题</button>' : '') +
+    '</div>';
+}
+
+function pick(k){
+  state.answers[state.idx] = k;
+  var btns = document.querySelectorAll(".opt");
+  for(var j=0;j<btns.length;j++){ btns[j].classList.remove("sel"); }
+  if(btns[k]) btns[k].classList.add("sel");
+
+  setTimeout(function(){
+    if(state.idx < QS.length - 1){
+      state.idx++;
+      render();
+      window.scrollTo({top:0,behavior:"instant"});
+    }else{
+      state.view = "result";
+      render();
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  }, 210);
+}
+
+function prevQ(){
+  if(state.idx > 0){ state.idx--; render(); window.scrollTo({top:0,behavior:"instant"}); }
+}
+
+/* ---- 计分 ---- */
+function scoreMap(){
+  var score = {};
+  ORDER.forEach(function(k){ score[k] = 0; });
+  state.answers.forEach(function(a, i){
+    if(a === undefined) return;
+    var key = QS[i].o[a][0];
+    score[key] = (score[key] || 0) + 1;
+  });
+  return score;
+}
+
+function tally(){
+  var score = scoreMap();
+  var arr = ORDER.map(function(k){ return {k:k, v:score[k]}; });
+  arr.sort(function(a,b){ return b.v - a.v; });
+  return arr;
+}
+
+/* ---- 结果 ---- */
+function renderResult(){
+  var rank = tally();
+  var top = rank[0].v;
+  var winners = rank.filter(function(r){ return r.v === top; });
+  var t = TYPES[winners[0].k];
+  var isTie = winners.length > 1;
+  var nameHtml = winners.map(function(w){ return TYPES[w.k].name; }).join(" × ");
+
+  var tieNote = "";
+  if(isTie){
+    tieNote = '<div class="note">你的状态是<b>两种并存</b>：' +
+      winners.map(function(w){ return "「" + TYPES[w.k].name + "」"; }).join(" 和 ") +
+      ' 一样多。这段时间你大概在两者之间来回切换。</div>';
+  }else if(rank[1] && rank[1].v === top - 1){
+    tieNote = '<div class="note">还有一点点：<b>' + TYPES[rank[1].k].name + '</b>——' +
+      '只差一题，那是你偶尔会切过去的模式。</div>';
+  }
+
+  var score = scoreMap();
+  var total = 16;
+  var bars = ORDER.map(function(k){
+    var v = score[k];
+    var pct = Math.round(v / total * 100);
+    return '<div class="bar-row">' +
+             '<span class="nm">' + TYPES[k].name + '</span>' +
+             '<span class="tr"><span class="fl" style="width:' + Math.max(pct,4) + '%;background:' + TYPES[k].color + '"></span></span>' +
+             '<span class="vv">' + v + '</span>' +
+           '</div>';
+  }).join("");
+
+  window.__share = "「" + nameHtml + "」——" + t.line;
+
+  app.innerHTML =
+    '<div class="card fade">' +
+      '<div class="res-head">' +
+        '<div class="badge" style="background:' + hexA(t.color) + '">' + t.emoji + '</div>' +
+        '<div class="res-tag">' + (isTie ? "两种状态" : t.tag) + '</div>' +
+        '<h1 class="res-name" style="font-size:' + (nameHtml.length > 11 ? 20 : 25) + 'px">' + esc(nameHtml) + '</h1>' +
+        '<p class="res-line">' + esc(t.line) + '</p>' +
+      '</div>' +
+
+      '<div class="blocks">' +
+        '<div class="blk">' +
+          '<h3>你的一天大概长这样</h3>' +
+          '<p>' + esc(t.desc) + '</p>' +
+        '</div>' +
+        '<div class="blk mind">' +
+          '<h3>你心里其实在想</h3>' +
+          '<p>' + esc(t.mind) + '</p>' +
+        '</div>' +
+        '<div class="blk twist">' +
+          '<h3>反差点在这</h3>' +
+          '<p>' + esc(t.twist) + '</p>' +
+        '</div>' +
+        '<div class="blk quote-blk">' +
+          '<h3>口头禅 · 隐藏技能</h3>' +
+          '<p>' + esc(t.quote) + '<br>' + esc(t.skill) + '</p>' +
+        '</div>' +
+      '</div>' +
+
+      tieNote +
+
+      '<div class="bars">' +
+        '<h3>你身上的五种成分</h3>' +
+        bars +
+      '</div>' +
+
+      '<div class="btn-row">' +
+        '<button class="btn" onclick="copyResult()">复制结果去分享</button>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        '<button class="btn ghost" onclick="startQuiz()">再测一次</button>' +
+      '</div>' +
+
+      '<div class="duck-strip">' +
+        '<img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VVs7b7YDroJKhjxjJkwcaEL9nEd" alt="打工鸭">' +
+        '<div class="cap">今天也辛苦啦</div>' +
+      '</div>' +
+
+      '<p class="foot">' + esc(t.advice) + '<small>仅供娱乐，不定义你。</small></p>' +
+    '</div>';
+}
+
+function hexA(hex){
+  var c = hex.replace("#","");
+  var r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+  return "rgba(" + r + "," + g + "," + b + ",0.16)";
+}
+
+function copyResult(){
+  var text = "我的打工人状态是" + window.__share +
+    "。你呢？\n16 题测出你现在是哪种打工人，选项里写的都是真的。\n仅供娱乐，不定义你。";
+  var done = function(){
+    var el = document.getElementById("toast");
+    el.textContent = "已复制，去发给同事吧";
+    el.classList.add("show");
+    setTimeout(function(){ el.classList.remove("show"); }, 1600);
+  };
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ alert(text); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  }else{ fallback(); }
+}
+
+render();
+</script>
+</body>
+</html>
